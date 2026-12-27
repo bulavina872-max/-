@@ -6,20 +6,26 @@
 <title>Букет для Нюши 💐</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
+
   html, body {
-    width: 100%; height: 100%;
+    width: 100%;
+    height: 100%;
     background: #030303;
     overflow: hidden;
   }
+
   body {
-    display: flex; justify-content: center; align-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     font-family: 'Courier New', Courier, monospace;
     position: relative;
   }
 
-  /* ===== БУКЕТ ===== */
+  /* ===== ПЫШНЫЙ ASCII-БУКЕТ ===== */
   .bouquet {
-    position: relative; z-index: 5;
+    position: relative;
+    z-index: 5;
     font-size: clamp(3.2px, 0.95vw, 11px);
     line-height: 1.12;
     white-space: pre;
@@ -28,32 +34,45 @@
     text-shadow: 0 0 4px rgba(255,255,255,0.12);
     animation: appear 1.6s ease-out;
   }
+
   @keyframes appear {
     from { opacity: 0; transform: scale(0.9); }
     to   { opacity: 1; transform: scale(1); }
   }
-  .p { color: #ff8fab; } .r { color: #ff6b9d; } .y { color: #ffd93d; }
-  .v { color: #b197fc; } .o { color: #ff9a76; } .b { color: #74c0fc; }
-  .g { color: #51cf66; } .d { color: #2f9e44; } .s { color: #666; }
 
-  /* ===== СЕРДЕЧКИ ===== */
+  .p { color: #ff8fab; }
+  .r { color: #ff6b9d; }
+  .y { color: #ffd93d; }
+  .v { color: #b197fc; }
+  .o { color: #ff9a76; }
+  .b { color: #74c0fc; }
+  .g { color: #51cf66; }
+  .d { color: #2f9e44; }
+  .s { color: #666; }
+
+  /* ===== ЛЕТАЮЩИЕ СЕРДЕЧКИ ===== */
   .hearts-layer {
-    position: fixed; inset: 0;
-    pointer-events: none; z-index: 10;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
     overflow: hidden;
   }
+
   .heart {
-    position: absolute; bottom: -250px;
+    position: absolute;
+    bottom: -260px;
     animation: floatUp linear infinite;
     opacity: 0;
     font-family: 'Courier New', monospace;
     font-weight: bold;
     white-space: pre;
-    line-height: 1.1;
+    line-height: 1.15;
     text-align: left;
     text-shadow: 0 0 10px currentColor;
     will-change: transform, opacity;
   }
+
   @keyframes floatUp {
     0%   { transform: translateY(0) translateX(0) scale(0.6) rotate(-3deg); opacity: 0; }
     10%  { opacity: 0.95; }
@@ -61,8 +80,9 @@
     90%  { opacity: 0.35; }
     100% { transform: translateY(-130vh) translateX(10px) rotate(-3deg) scale(0.85); opacity: 0; }
   }
+
   @media (max-width: 600px) {
-    .heart { font-size: 2.8px !important; }
+    .heart { font-size: 3px !important; }
   }
 </style>
 </head>
@@ -96,45 +116,53 @@
 
 <script>
   const layer = document.getElementById('heartsLayer');
-  const phrase = 'люблю безумно сильно';
   const colors = ['#ff6b9d', '#ff8fab', '#ffd93d', '#b197fc', '#ff9a76', '#74c0fc', '#ffa8c5'];
 
   /*
-    КОНТУР СЕРДЦА ИЗ ФРАЗ.
-    Внимание: строки расположены так, чтобы контур был НЕПРЕРЫВНЫМ и
-    визуально читался как ♥ даже при мелком шрифте.
-    Внутри — пусто (только пробелы).
+    ЧЁТКОЕ СЕРДЦЕ-КОНТУР.
+    Каждая строка содержит фрагменты фразы "люблю безумно сильно",
+    разбитой на короткие слова, чтобы контур был тонким и читаемым.
+    Внутри — пусто.
     
-    Верх:   "  ФРАЗА     ФРАЗА  "   ← два ушка
-    Бока:   "ФРАЗА           ФРАЗА" ← вертикальные стенки
-    Низ:    сходятся к центру
+    Схема контура (по строкам):
+     1:        люблю       люблю
+     2:   безумно сильно безумно сильно
+     3: люблю безумно   люблю безумно
+     4: сильно люблю    сильно люблю
+     5: безумно сильно  безумно сильно
+     6: люблю безумно   люблю безумно
+     7:  сильно люблю     сильно люблю
+     8:   безумно сильно   безумно сильно
+     9:    люблю безумно   люблю безумно
+    10:     сильно люблю сильно люблю
+    11:      безумно сильно безумно
+    12:        люблю безумно
+    13:          сильно
+    14:           люблю
   */
-  const W = phrase.length; // длина фразы в символах
-  const pad = (n) => ' '.repeat(n);
 
-  function buildHeart() {
-    const p = phrase;
-    return [
-      pad(2) + p + pad(5) + p + pad(2),
-      p + pad(9) + p,
-      p + pad(9) + p,
-      p + pad(9) + p,
-      pad(1) + p + pad(7) + p + pad(1),
-      pad(2) + p + pad(5) + p + pad(2),
-      pad(3) + p + pad(3) + p + pad(3),
-      pad(4) + p + pad(1) + p + pad(4),
-      pad(5) + p + p + pad(5),
-      pad(6) + p + pad(6),
-    ].join('\n');
-  }
-
-  const heartText = buildHeart();
+  const heartText = [
+    '        люблю                люблю        ',
+    '    безумно сильно        безумно сильно    ',
+    '  люблю безумно        люблю безумно  ',
+    ' сильно люблю         сильно люблю ',
+    'безумно сильно       безумно сильно',
+    'люблю безумно        люблю безумно ',
+    ' сильно люблю          сильно люблю ',
+    '  безумно сильно         безумно сильно  ',
+    '   люблю безумно          люблю безумно   ',
+    '     сильно люблю      сильно люблю     ',
+    '       безумно сильно безумно       ',
+    '         люблю безумно         ',
+    '           сильно           ',
+    '            люблю            '
+  ].join('\n');
 
   function createHeart() {
     const heart = document.createElement('div');
     heart.className = 'heart';
 
-    const left = Math.random() * (window.innerWidth - 260);
+    const left = Math.random() * (window.innerWidth - 220);
     const duration = 10 + Math.random() * 8;
     const delay = Math.random() * 2;
     const color = colors[Math.floor(Math.random() * colors.length)];
