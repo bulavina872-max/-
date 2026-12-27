@@ -50,7 +50,7 @@
   .d { color: #2f9e44; }
   .s { color: #666; }
 
-  /* ===== ЛЕТАЮЩИЕ СЕРДЕЧКИ ===== */
+  /* ===== СЕРДЕЧКИ ===== */
   .hearts-layer {
     position: fixed;
     inset: 0;
@@ -67,9 +67,9 @@
     font-family: 'Courier New', monospace;
     font-weight: bold;
     white-space: pre;
-    line-height: 1.25;
+    line-height: 1.15;
     text-align: left;
-    text-shadow: 0 0 8px currentColor;
+    text-shadow: 0 0 10px currentColor;
     will-change: transform, opacity;
   }
 
@@ -82,7 +82,7 @@
   }
 
   @media (max-width: 600px) {
-    .heart { font-size: 3.5px !important; }
+    .heart { font-size: 2.8px !important; }
   }
 </style>
 </head>
@@ -120,44 +120,27 @@
   const colors = ['#ff6b9d', '#ff8fab', '#ffd93d', '#b197fc', '#ff9a76', '#74c0fc', '#ffa8c5'];
 
   /*
-    НАСТОЯЩИЙ КОНТУР СЕРДЦА.
-    Используем классическую ASCII-схему сердца.
-    Каждый символ "#" заменяется на фразу "люблю безумно сильно",
-    а "." — на пробел той же длины.
-    
-    Схема:
-        .##...##.       ← два ушка сверху
-        #########       ← округлость
-        #########       ← широкое тело
-        #########       
-        .#######.       ← сужение
-        ..#####..       
-        ...###...       
-        ....#....       ← остриё
+    ТОЛЬКО КОНТУР СЕРДЦА.
+    Фразы идут по внешнему краю, внутри — пусто.
+    Каждая строка — это фрагмент контура:
+      - два "ушка" сверху
+      - левый и правый бок
+      - сужение к острию внизу
   */
-  const heartGrid = [
-    '.##...##.',
-    '#########',
-    '#########',
-    '#########',
-    '.#######.',
-    '..#####..',
-    '...###...',
-    '....#....'
-  ];
-
   function buildHeart() {
-    return heartGrid.map(row => {
-      let line = '';
-      for (const ch of row) {
-        if (ch === '#') {
-          line += phrase + ' ';
-        } else {
-          line += ' '.repeat(phrase.length + 1);
-        }
-      }
-      return line.trimEnd();
-    }).join('\n');
+    return [
+      `   ${phrase}       ${phrase}   `,
+      `${phrase} ${phrase} ${phrase}`,
+      `${phrase}             ${phrase}`,
+      `${phrase}             ${phrase}`,
+      ` ${phrase}           ${phrase} `,
+      `  ${phrase}         ${phrase}  `,
+      `   ${phrase}       ${phrase}   `,
+      `    ${phrase}     ${phrase}    `,
+      `     ${phrase}   ${phrase}     `,
+      `      ${phrase} ${phrase}      `,
+      `       ${phrase}       `,
+    ].join('\n');
   }
 
   const heartText = buildHeart();
@@ -166,7 +149,7 @@
     const heart = document.createElement('div');
     heart.className = 'heart';
 
-    const left = Math.random() * (window.innerWidth - 220);
+    const left = Math.random() * (window.innerWidth - 260);
     const duration = 10 + Math.random() * 8;
     const delay = Math.random() * 2;
     const color = colors[Math.floor(Math.random() * colors.length)];
