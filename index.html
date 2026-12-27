@@ -11,6 +11,7 @@
     min-height: 100vh;
     background: #030303;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     font-family: 'Courier New', Courier, monospace;
@@ -18,52 +19,36 @@
     position: relative;
   }
 
-  /* ===== БУКЕТ ===== */
-  .bouquet-wrap {
+  /* ===== ASCII-БУКЕТ (как на фото) ===== */
+  .bouquet {
     position: relative;
     z-index: 5;
-    text-align: center;
-    animation: appear 1.8s ease-out;
+    font-size: 11px;
+    line-height: 1.15;
+    white-space: pre;
+    text-align: left;
+    font-weight: bold;
+    text-shadow: 0 0 4px rgba(255,255,255,0.1);
+    animation: appear 1.6s ease-out;
   }
 
   @keyframes appear {
-    from { opacity: 0; transform: scale(0.82); }
+    from { opacity: 0; transform: scale(0.9); }
     to   { opacity: 1; transform: scale(1); }
   }
 
-  .bouquet {
-    display: inline-block;
-    text-align: center;
-    font-weight: 900;
-    font-size: 13px;
-    line-height: 1.18;
-    letter-spacing: 0.3px;
-    white-space: pre;
-    text-shadow: 0 0 5px rgba(255,255,255,0.12);
-  }
+  /* Цвета лепестков и стеблей */
+  .p { color: #ff8fab; }  /* розовый */
+  .r { color: #ff6b9d; }  /* ярко-розовый */
+  .y { color: #ffd93d; }  /* жёлтый */
+  .v { color: #b197fc; }  /* фиолетовый */
+  .o { color: #ff9a76; }  /* оранжевый */
+  .b { color: #74c0fc; }  /* голубой */
+  .g { color: #51cf66; }  /* зелёный */
+  .d { color: #2f9e44; }  /* тёмно-зелёный */
+  .s { color: #555; }     /* серый для символов */
 
-  .bouquet .row {
-    animation: sway 3.5s ease-in-out infinite;
-  }
-  .bouquet .row:nth-child(even) { animation-delay: 0.6s; }
-  .bouquet .row:nth-child(3n)   { animation-delay: 1.2s; }
-
-  @keyframes sway {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-2px); }
-  }
-
-  /* Цвета лепестков */
-  .p { color: #ff6b9d; }   /* розовый */
-  .r { color: #ff8fab; }   /* нежно-розовый */
-  .y { color: #ffd93d; }   /* жёлтый */
-  .v { color: #b197fc; }   /* сиреневый */
-  .o { color: #ff9a76; }   /* оранжевый */
-  .b { color: #74c0fc; }   /* голубой */
-  .g { color: #51cf66; }   /* зелёный (стебли) */
-  .d { color: #2f9e44; }   /* тёмно-зелёный */
-
-  /* ===== СЕРДЕЧКИ ===== */
+  /* ===== ЛЕТАЮЩИЕ СЕРДЕЧКИ ===== */
   .hearts-layer {
     position: fixed;
     inset: 0;
@@ -74,61 +59,56 @@
 
   .heart {
     position: absolute;
-    bottom: -180px;
+    bottom: -260px;
     animation: floatUp linear infinite;
     opacity: 0;
     font-family: 'Courier New', monospace;
     font-weight: bold;
     white-space: pre;
-    text-align: left;
     line-height: 1.05;
     text-shadow: 0 0 8px currentColor;
-  }
-
-  /* Именно контур сердца из фраз "люблю безумно сильно" */
-  .heart-text {
-    display: inline-block;
   }
 
   @keyframes floatUp {
     0%   { transform: translateY(0) translateX(0) scale(0.55) rotate(-3deg); opacity: 0; }
     10%  { opacity: 0.95; }
-    50%  { transform: translateY(-55vh) translateX(-14px) rotate(4deg) scale(1); opacity: 0.9; }
+    50%  { transform: translateY(-55vh) translateX(-14px) rotate(3deg) scale(1); opacity: 0.9; }
     90%  { opacity: 0.35; }
-    100% { transform: translateY(-125vh) translateX(14px) rotate(-4deg) scale(0.8); opacity: 0; }
+    100% { transform: translateY(-125vh) translateX(14px) rotate(-3deg) scale(0.8); opacity: 0; }
   }
 
   /* Адаптив */
-  @media (max-width: 1000px) { .bouquet { font-size: 10px; } }
-  @media (max-width: 700px)  { .bouquet { font-size: 7px; } }
-  @media (max-width: 480px)  { .bouquet { font-size: 4.8px; } }
+  @media (max-width: 1100px) { .bouquet { font-size: 9px; } }
+  @media (max-width: 800px)  { .bouquet { font-size: 6.5px; } }
+  @media (max-width: 550px)  { .bouquet { font-size: 4.4px; } }
+  @media (max-width: 380px)  { .bouquet { font-size: 3.3px; } }
 </style>
 </head>
 <body>
 
 <div class="hearts-layer" id="heartsLayer"></div>
 
-<!-- БУКЕТ: форма цветка/букета, внутри — твои слова -->
-<div class="bouquet-wrap">
-  <div class="bouquet">
-    <div class="row">            <span class="y">звёздочка</span> <span class="p">любимая</span> <span class="v">анюточка</span></div>
-    <div class="row">        <span class="r">любимая</span> <span class="o">нюша</span> <span class="b">киса</span> <span class="y">звёздочка</span> <span class="p">зайка</span></div>
-    <div class="row">    <span class="v">анюточка</span> <span class="p">принцессочка</span> <span class="o">нюша</span> <span class="r">любимая</span> <span class="b">киса</span></div>
-    <div class="row">  <span class="y">зайка</span> <span class="b">киса</span> <span class="v">анюточка</span> <span class="p">любимая</span> <span class="o">принцессочка</span> <span class="y">звёздочка</span></div>
-    <div class="row"> <span class="o">принцессочка</span> <span class="r">любимая</span> <span class="y">зайка</span> <span class="b">нюша</span> <span class="v">киса</span> <span class="p">анюточка</span> <span class="g">звёздочка</span></div>
-    <div class="row">   <span class="g">звёздочка</span> <span class="o">зайка</span> <span class="p">принцессочка</span> <span class="v">анюточка</span> <span class="b">киса</span> <span class="y">любимая</span></div>
-    <div class="row">      <span class="d">\</span>   <span class="p">любимая</span>   <span class="d">|</span>   <span class="v">нюша</span>   <span class="d">/</span></div>
-    <div class="row">       <span class="d">\</span>  <span class="o">принцессочка</span>  <span class="d">|</span>  <span class="y">киса</span>  <span class="d">/</span></div>
-    <div class="row">        <span class="d">\</span>   <span class="g">зайка</span>   <span class="d">|</span>   <span class="g">звёздочка</span>   <span class="d">/</span></div>
-    <div class="row">         <span class="d">\</span>      <span class="d">|</span>      <span class="d">/</span></div>
-    <div class="row">          <span class="d">\</span>     <span class="d">|</span>     <span class="d">/</span></div>
-    <div class="row">           <span class="d">\</span>    <span class="d">|</span>    <span class="d">/</span></div>
-    <div class="row">            <span class="d">\</span>   <span class="d">|</span>   <span class="d">/</span></div>
-    <div class="row">             <span class="d">\</span>  <span class="d">|</span>  <span class="d">/</span></div>
-    <div class="row">              <span class="d">\</span> <span class="d">|</span> <span class="d">/</span></div>
-    <div class="row">               <span class="d">\|/</span></div>
-    <div class="row">                <span class="d">~</span></div>
-  </div>
+<!-- БУКЕТ (ASCII-форма как на фото, внутри — твои слова) -->
+<div class="bouquet">
+<div>                     <span class="s">@o@</span>                <span class="s">o@o</span>                <span class="s">@o@</span>                   </div>
+<div>                   <span class="y">звёздочка</span>         <span class="p">любимая</span>         <span class="v">анюточка</span>               </div>
+<div>                 <span class="s">@o@</span><span class="r">любимая</span><span class="s">@o@</span>       <span class="y">звёздочка</span>       <span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span>           </div>
+<div>               <span class="s">@o@</span><span class="p">принцессочка</span><span class="s">@o@</span>   <span class="v">анюточка</span>   <span class="s">@o@</span><span class="o">зайка</span><span class="s">@o@</span>          </div>
+<div>              <span class="s">@o@</span><span class="r">любимая</span><span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span> <span class="p">нюша</span> <span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="o">зайка</span><span class="s">@o@</span>        </div>
+<div>             <span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span><span class="p">принцессочка</span><span class="s">@o@</span><span class="y">любимая</span><span class="s">@o@</span><span class="r">нюша</span><span class="s">@o@</span>       </div>
+<div>            <span class="s">@o@</span><span class="o">зайка</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span><span class="p">любимая</span><span class="s">@o@</span>     </div>
+<div>              <span class="s">@o@</span><span class="r">любимая</span><span class="s">@o@</span><span class="y">зайка</span><span class="s">@o@</span><span class="v">нюша</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="p">анюточка</span><span class="s">@o@</span>    </div>
+<div>               <span class="s">@o@</span><span class="p">принцессочка</span><span class="s">@o@</span><span class="o">зайка</span><span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span>      </div>
+<div>                 <span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span><span class="r">любимая</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span>        </div>
+<div>                   <span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span><span class="p">нюша</span><span class="s">@o@</span>         </div>
+<div>                     <span class="s">@o@</span><span class="g">зайка</span><span class="s">@o@</span>           </div>
+<div>                       <span class="d">|</span>     <span class="d">|</span>     <span class="d">|</span>          </div>
+<div>                        <span class="d">\</span>    <span class="d">|</span>    <span class="d">/</span>           </div>
+<div>                         <span class="d">\</span>   <span class="d">|</span>   <span class="d">/</span>            </div>
+<div>                          <span class="d">\</span>  <span class="d">|</span>  <span class="d">/</span>             </div>
+<div>                           <span class="d">\</span> <span class="d">|</span> <span class="d">/</span>              </div>
+<div>                            <span class="d">\|/</span>                </div>
+<div>                             <span class="d">~</span>                 </div>
 </div>
 
 <script>
@@ -136,24 +116,27 @@
   const phrase = 'люблю безумно сильно';
   const colors = ['#ff6b9d', '#ff8fab', '#ffd93d', '#b197fc', '#ff9a76', '#74c0fc', '#ffa8c5'];
 
-  // Форма сердца из фразы "люблю безумно сильно":
-  //   ┌─────────┐
-  //   ████   ████   ← две "половинки" сердца
-  //   ██████████
-  //   ██████████
-  //   ████████
-  //   ██
-  // Здесь каждая строка — разное количество повторений фразы,
-  // чтобы получить сердечный силуэт (широко сверху, узко снизу).
-  function buildHeartText() {
+  // Сердечко из фразы "люблю безумно сильно" — форма сердца:
+  // строки 1–2 — два "ушка" сверху, строки 3–4 — широкое тело, строка 5 — сужение, строка 6 — остриё.
+  function buildHeart() {
     const p = phrase;
     return (
-      p + '  ' + p + '\n' +
-      p + '  ' + p + '\n' +
-      p + p + '\n' +
+      ' ' + p + ' ' + p + '\n' +
+      p + ' ' + p + '\n' +
+      p + ' ' + p + '\n' +
       ' ' + p + ' ' + p + '\n' +
       '  ' + p + '  ' + p + '\n' +
-      '    ' + p + '    '
+      '    ' + p + '    ' + p + '\n' +
+      '      ' + p + '      ' + p + '\n' +
+      '        ' + p + '        ' + p + '\n' +
+      '          ' + p + '          ' + p + '\n' +
+      '            ' + p + '          ' + p + '\n' +
+      '              ' + p + '        ' + p + '\n' +
+      '                ' + p + '      ' + p + '\n' +
+      '                  ' + p + '    ' + p + '\n' +
+      '                    ' + p + '  ' + p + '\n' +
+      '                      ' + p + ' ' + p + '\n' +
+      '                        ' + p + '\n'
     );
   }
 
@@ -161,25 +144,25 @@
     const heart = document.createElement('div');
     heart.className = 'heart';
 
-    const left = Math.random() * (window.innerWidth - 220);
+    const left = Math.random() * (window.innerWidth - 200);
     const duration = 9 + Math.random() * 7;
     const delay = Math.random() * 1.5;
     const color = colors[Math.floor(Math.random() * colors.length)];
-    const fontSize = 7 + Math.random() * 3;
+    const fontSize = 6 + Math.random() * 3;
 
     heart.style.left = left + 'px';
     heart.style.animationDuration = duration + 's';
     heart.style.animationDelay = delay + 's';
     heart.style.color = color;
     heart.style.fontSize = fontSize + 'px';
-    heart.textContent = buildHeartText();
+    heart.textContent = buildHeart();
 
     layer.appendChild(heart);
     setTimeout(() => heart.remove(), (duration + delay) * 1000 + 500);
   }
 
-  setInterval(createHeart, 1100);
-  for (let i = 0; i < 5; i++) setTimeout(createHeart, i * 350);
+  setInterval(createHeart, 1300);
+  for (let i = 0; i < 4; i++) setTimeout(createHeart, i * 400);
 </script>
 
 </body>
