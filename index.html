@@ -9,7 +9,7 @@
 
   body {
     min-height: 100vh;
-    background: #050505;
+    background: #030303;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -18,7 +18,7 @@
     position: relative;
   }
 
-  /* ===== БУКЕТ ИЗ СЛОВ ===== */
+  /* ===== БУКЕТ ===== */
   .bouquet-wrap {
     position: relative;
     z-index: 5;
@@ -27,43 +27,43 @@
   }
 
   @keyframes appear {
-    from { opacity: 0; transform: scale(0.8); }
+    from { opacity: 0; transform: scale(0.82); }
     to   { opacity: 1; transform: scale(1); }
   }
 
-  .bouquet-lines {
+  .bouquet {
     display: inline-block;
     text-align: center;
-    font-size: 15px;
-    line-height: 1.25;
-    font-weight: bold;
+    font-weight: 900;
+    font-size: 13px;
+    line-height: 1.18;
+    letter-spacing: 0.3px;
     white-space: pre;
-    text-shadow: 0 0 6px rgba(255,255,255,0.15);
+    text-shadow: 0 0 5px rgba(255,255,255,0.12);
   }
 
-  .bouquet-lines div {
-    animation: breathe 3s ease-in-out infinite;
+  .bouquet .row {
+    animation: sway 3.5s ease-in-out infinite;
   }
-  .bouquet-lines div:nth-child(odd) { animation-delay: 0.5s; }
-  .bouquet-lines div:nth-child(3n)  { animation-delay: 1s; }
+  .bouquet .row:nth-child(even) { animation-delay: 0.6s; }
+  .bouquet .row:nth-child(3n)   { animation-delay: 1.2s; }
 
-  @keyframes breathe {
+  @keyframes sway {
     0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-3px); }
+    50%      { transform: translateY(-2px); }
   }
 
-  /* Цвета слов в букете */
-  .pink   { color: #ff6b9d; }
-  .rose   { color: #ff8fab; }
-  .yellow { color: #ffd93d; }
-  .purple { color: #b197fc; }
-  .orange { color: #ff9a76; }
-  .blue   { color: #74c0fc; }
-  .green  { color: #51cf66; }
-  .stem-c { color: #2f9e44; opacity: 0.85; }
-  .leaf-c { color: #40c057; opacity: 0.8; }
+  /* Цвета лепестков */
+  .p { color: #ff6b9d; }   /* розовый */
+  .r { color: #ff8fab; }   /* нежно-розовый */
+  .y { color: #ffd93d; }   /* жёлтый */
+  .v { color: #b197fc; }   /* сиреневый */
+  .o { color: #ff9a76; }   /* оранжевый */
+  .b { color: #74c0fc; }   /* голубой */
+  .g { color: #51cf66; }   /* зелёный (стебли) */
+  .d { color: #2f9e44; }   /* тёмно-зелёный */
 
-  /* ===== ЛЕТАЮЩИЕ СЕРДЕЧКИ ===== */
+  /* ===== СЕРДЕЧКИ ===== */
   .hearts-layer {
     position: fixed;
     inset: 0;
@@ -74,58 +74,60 @@
 
   .heart {
     position: absolute;
-    bottom: -140px;
+    bottom: -180px;
     animation: floatUp linear infinite;
     opacity: 0;
     font-family: 'Courier New', monospace;
     font-weight: bold;
-    color: #ff6b9d;
-    text-shadow: 0 0 10px rgba(255,107,157,0.65);
-    text-align: center;
-    line-height: 1.15;
     white-space: pre;
+    text-align: left;
+    line-height: 1.05;
+    text-shadow: 0 0 8px currentColor;
+  }
+
+  /* Именно контур сердца из фраз "люблю безумно сильно" */
+  .heart-text {
+    display: inline-block;
   }
 
   @keyframes floatUp {
-    0%   { transform: translateY(0) translateX(0) scale(0.6) rotate(-4deg); opacity: 0; }
+    0%   { transform: translateY(0) translateX(0) scale(0.55) rotate(-3deg); opacity: 0; }
     10%  { opacity: 0.95; }
-    50%  { transform: translateY(-55vh) translateX(-18px) rotate(5deg) scale(1); opacity: 0.9; }
-    90%  { opacity: 0.4; }
-    100% { transform: translateY(-120vh) translateX(18px) rotate(-5deg) scale(0.8); opacity: 0; }
+    50%  { transform: translateY(-55vh) translateX(-14px) rotate(4deg) scale(1); opacity: 0.9; }
+    90%  { opacity: 0.35; }
+    100% { transform: translateY(-125vh) translateX(14px) rotate(-4deg) scale(0.8); opacity: 0; }
   }
 
-  /* Адаптив под экран */
-  @media (max-width: 900px) { .bouquet-lines { font-size: 11px; } }
-  @media (max-width: 600px) { .bouquet-lines { font-size: 7.5px; } }
-  @media (max-width: 400px) { .bouquet-lines { font-size: 5.5px; } }
+  /* Адаптив */
+  @media (max-width: 1000px) { .bouquet { font-size: 10px; } }
+  @media (max-width: 700px)  { .bouquet { font-size: 7px; } }
+  @media (max-width: 480px)  { .bouquet { font-size: 4.8px; } }
 </style>
 </head>
 <body>
 
-<!-- Слой с сердечками -->
 <div class="hearts-layer" id="heartsLayer"></div>
 
-<!-- Букет из слов -->
+<!-- БУКЕТ: форма цветка/букета, внутри — твои слова -->
 <div class="bouquet-wrap">
-  <div class="bouquet-lines">
-    <div><span class="yellow">звёздочка</span>  <span class="pink">любимая</span>  <span class="purple">анюточка</span></div>
-    <div><span class="rose">любимая</span> <span class="yellow">звёздочка</span> <span class="orange">нюша</span> <span class="blue">киса</span></div>
-    <div><span class="purple">анюточка</span> <span class="pink">принцессочка</span> <span class="yellow">зайка</span></div>
-    <div><span class="blue">киса</span> <span class="orange">звёздочка</span> <span class="rose">принцессочка</span> <span class="yellow">любимая</span></div>
-    <div><span class="yellow">зайка</span> <span class="purple">анюточка</span> <span class="pink">нюша</span></div>
-    <div><span class="pink">принцессочка</span> <span class="orange">киса</span> <span class="green">зайка</span></div>
-    <div><span class="green">зайка</span> <span class="yellow">любимая</span> <span class="blue">нюша</span></div>
-    <div><span class="stem-c">\</span>   <span class="orange">анюточка</span>   <span class="stem-c">|</span>   <span class="yellow">звёздочка</span>   <span class="stem-c">/</span></div>
-    <div><span class="stem-c"> \</span>  <span class="green">принцессочка</span>  <span class="stem-c">|</span>  <span class="blue">киса</span>  <span class="stem-c">/ </span></div>
-    <div><span class="stem-c">  \</span>   <span class="leaf-c">зайка</span>   <span class="stem-c">|</span>   <span class="leaf-c">любимая</span>   <span class="stem-c">/  </span></div>
-    <div><span class="stem-c">   \</span>      <span class="stem-c">|</span>      <span class="stem-c">/   </span></div>
-    <div><span class="stem-c">    \</span>     <span class="stem-c">|</span>     <span class="stem-c">/    </span></div>
-    <div><span class="stem-c">     \</span>    <span class="stem-c">|</span>    <span class="stem-c">/     </span></div>
-    <div><span class="stem-c">      \</span>   <span class="stem-c">|</span>   <span class="stem-c">/      </span></div>
-    <div><span class="stem-c">       \</span>  <span class="stem-c">|</span>  <span class="stem-c">/       </span></div>
-    <div><span class="stem-c">        \</span> <span class="stem-c">|</span> <span class="stem-c">/        </span></div>
-    <div><span class="stem-c">         \|/         </span></div>
-    <div><span class="stem-c">          ~          </span></div>
+  <div class="bouquet">
+    <div class="row">            <span class="y">звёздочка</span> <span class="p">любимая</span> <span class="v">анюточка</span></div>
+    <div class="row">        <span class="r">любимая</span> <span class="o">нюша</span> <span class="b">киса</span> <span class="y">звёздочка</span> <span class="p">зайка</span></div>
+    <div class="row">    <span class="v">анюточка</span> <span class="p">принцессочка</span> <span class="o">нюша</span> <span class="r">любимая</span> <span class="b">киса</span></div>
+    <div class="row">  <span class="y">зайка</span> <span class="b">киса</span> <span class="v">анюточка</span> <span class="p">любимая</span> <span class="o">принцессочка</span> <span class="y">звёздочка</span></div>
+    <div class="row"> <span class="o">принцессочка</span> <span class="r">любимая</span> <span class="y">зайка</span> <span class="b">нюша</span> <span class="v">киса</span> <span class="p">анюточка</span> <span class="g">звёздочка</span></div>
+    <div class="row">   <span class="g">звёздочка</span> <span class="o">зайка</span> <span class="p">принцессочка</span> <span class="v">анюточка</span> <span class="b">киса</span> <span class="y">любимая</span></div>
+    <div class="row">      <span class="d">\</span>   <span class="p">любимая</span>   <span class="d">|</span>   <span class="v">нюша</span>   <span class="d">/</span></div>
+    <div class="row">       <span class="d">\</span>  <span class="o">принцессочка</span>  <span class="d">|</span>  <span class="y">киса</span>  <span class="d">/</span></div>
+    <div class="row">        <span class="d">\</span>   <span class="g">зайка</span>   <span class="d">|</span>   <span class="g">звёздочка</span>   <span class="d">/</span></div>
+    <div class="row">         <span class="d">\</span>      <span class="d">|</span>      <span class="d">/</span></div>
+    <div class="row">          <span class="d">\</span>     <span class="d">|</span>     <span class="d">/</span></div>
+    <div class="row">           <span class="d">\</span>    <span class="d">|</span>    <span class="d">/</span></div>
+    <div class="row">            <span class="d">\</span>   <span class="d">|</span>   <span class="d">/</span></div>
+    <div class="row">             <span class="d">\</span>  <span class="d">|</span>  <span class="d">/</span></div>
+    <div class="row">              <span class="d">\</span> <span class="d">|</span> <span class="d">/</span></div>
+    <div class="row">               <span class="d">\|/</span></div>
+    <div class="row">                <span class="d">~</span></div>
   </div>
 </div>
 
@@ -134,19 +136,24 @@
   const phrase = 'люблю безумно сильно';
   const colors = ['#ff6b9d', '#ff8fab', '#ffd93d', '#b197fc', '#ff9a76', '#74c0fc', '#ffa8c5'];
 
-  // Строит сердечко из фразы "люблю безумно сильно"
-  // 4 строки:
-  //   люблю безумно сильно  люблю безумно сильно
-  //  люблю безумно сильно люблю безумно сильно
-  //   люблю безумно сильно люблю безумно сильно
-  //     люблю безумно сильно
+  // Форма сердца из фразы "люблю безумно сильно":
+  //   ┌─────────┐
+  //   ████   ████   ← две "половинки" сердца
+  //   ██████████
+  //   ██████████
+  //   ████████
+  //   ██
+  // Здесь каждая строка — разное количество повторений фразы,
+  // чтобы получить сердечный силуэт (широко сверху, узко снизу).
   function buildHeartText() {
     const p = phrase;
     return (
-      p + ' ' + p + '\n' +
-      p + ' ' + p + '\n' +
-      p + ' ' + p + '\n' +
-      '  ' + p + '  '
+      p + '  ' + p + '\n' +
+      p + '  ' + p + '\n' +
+      p + p + '\n' +
+      ' ' + p + ' ' + p + '\n' +
+      '  ' + p + '  ' + p + '\n' +
+      '    ' + p + '    '
     );
   }
 
@@ -158,7 +165,7 @@
     const duration = 9 + Math.random() * 7;
     const delay = Math.random() * 1.5;
     const color = colors[Math.floor(Math.random() * colors.length)];
-    const fontSize = 8 + Math.random() * 4;
+    const fontSize = 7 + Math.random() * 3;
 
     heart.style.left = left + 'px';
     heart.style.animationDuration = duration + 's';
