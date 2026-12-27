@@ -26,15 +26,13 @@
   .bouquet {
     position: relative;
     z-index: 5;
-    /* размер шрифта зависит от ширины экрана — так помещается и на телефоне */
-    font-size: clamp(4px, 1.15vw, 12px);
+    font-size: clamp(3.5px, 1.05vw, 11px);
     line-height: 1.12;
     white-space: pre;
     text-align: left;
     font-weight: bold;
     text-shadow: 0 0 4px rgba(255,255,255,0.12);
     animation: appear 1.6s ease-out;
-    transform-origin: center;
   }
 
   @keyframes appear {
@@ -42,7 +40,6 @@
     to   { opacity: 1; transform: scale(1); }
   }
 
-  /* Цвета */
   .p { color: #ff8fab; }
   .r { color: #ff6b9d; }
   .y { color: #ffd93d; }
@@ -53,7 +50,7 @@
   .d { color: #2f9e44; }
   .s { color: #666; }
 
-  /* ===== ЛЕТАЮЩИЕ СЕРДЕЧКИ ===== */
+  /* ===== СЕРДЕЧКИ ===== */
   .hearts-layer {
     position: fixed;
     inset: 0;
@@ -64,29 +61,28 @@
 
   .heart {
     position: absolute;
-    bottom: -300px;
+    bottom: -360px;
     animation: floatUp linear infinite;
     opacity: 0;
     font-family: 'Courier New', monospace;
     font-weight: bold;
     white-space: pre;
-    line-height: 1.05;
+    line-height: 1.0;
     text-align: center;
     text-shadow: 0 0 8px currentColor;
     will-change: transform, opacity;
   }
 
   @keyframes floatUp {
-    0%   { transform: translateY(0) translateX(0) scale(0.6) rotate(-3deg); opacity: 0; }
+    0%   { transform: translateY(0) translateX(0) scale(0.55) rotate(-3deg); opacity: 0; }
     10%  { opacity: 0.95; }
     50%  { transform: translateY(-55vh) translateX(-12px) rotate(3deg) scale(1); opacity: 0.9; }
     90%  { opacity: 0.35; }
     100% { transform: translateY(-130vh) translateX(12px) rotate(-3deg) scale(0.85); opacity: 0; }
   }
 
-  /* На телефоне сердечки чуть мельче и не перегружают экран */
   @media (max-width: 600px) {
-    .heart { font-size: 5px !important; }
+    .heart { font-size: 4px !important; }
   }
 </style>
 </head>
@@ -94,7 +90,7 @@
 
 <div class="hearts-layer" id="heartsLayer"></div>
 
-<!-- ПЫШНЫЙ БУКЕТ (форма как на фото, внутри — твои слова) -->
+<!-- ПЫШНЫЙ БУКЕТ (как на фото, внутри — твои слова) -->
 <div class="bouquet">
 <div>                          <span class="s">@o@</span>            <span class="s">o@o</span>            <span class="s">@o@</span>                          </div>
 <div>                        <span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span>    <span class="p">любимая</span>    <span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span>                        </div>
@@ -123,35 +119,31 @@
   const phrase = 'люблю безумно сильно';
   const colors = ['#ff6b9d', '#ff8fab', '#ffd93d', '#b197fc', '#ff9a76', '#74c0fc', '#ffa8c5'];
 
-  // Строим контур сердца из фразы:
-  // каждая строка — фраза, сдвинутая на определённое число пробелов слева.
-  // Верх: две фразы по краям (два "ушка" сердца)
-  // Середина: фразы почти без отступа (широкое тело)
-  // Низ: отступ увеличивается слева и справа → остриё
-  const heartLines = [
-    [1, 0, 1],      //   фраза   фраза   (два ушка)
-    [0, 0, 0],      // фраза фраза (шире)
-    [0, 0, 0],      // фраза фраза
-    [1, 0, 1],      //  фраза фраза
-    [2, 0, 2],      //   фраза фраза
-    [3, 0, 3],      //    фраза фраза
-    [4, 0, 4],      //     фраза фраза
-    [5, 0, 5],      //      фраза фраза
-    [6, 0, 6],      //       фраза фраза
-    [7, 0, 7],      //        фраза фраза
-    [8, 0, 8],      //         фраза фраза
-    [9, 0, 9],      //          фраза фраза
-    [10, 0, 10],    //           фраза фраза
-    [11, 0, 11],    //            фраза фраза
-    [12, 0, 12]     //             фраза фраза (почти у острия)
+  /*
+    ШАБЛОН СЕРДЦА — ASCII-сетка 9x7.
+    # = тут будет фраза "люблю безумно сильно"
+    . = пробел
+    Форма: два округлых верхних выступа, широкое тело, остриё внизу.
+  */
+  const heartGrid = [
+    '.##...##.',
+    '#########',
+    '#########',
+    '#########',
+    '.#######.',
+    '..#####..',
+    '...###...',
+    '....#....'
   ];
 
   function buildHeart() {
-    // Собираем каждую строку: отступ + фраза + пробелы + фраза + отступ
-    return heartLines.map(([leftPad, , rightPad]) => {
-      const spacesL = ' '.repeat(leftPad);
-      const spacesR = ' '.repeat(rightPad);
-      return spacesL + phrase + spacesR + phrase;
+    // Для каждой строки шаблона собираем строку из фраз и пробелов
+    return heartGrid.map(row => {
+      let line = '';
+      for (const ch of row) {
+        line += ch === '#' ? phrase + ' ' : ' '.repeat(phrase.length + 1);
+      }
+      return line.trimEnd();
     }).join('\n');
   }
 
@@ -159,11 +151,11 @@
     const heart = document.createElement('div');
     heart.className = 'heart';
 
-    const left = Math.random() * (window.innerWidth - 100);
+    const left = Math.random() * (window.innerWidth - 300);
     const duration = 10 + Math.random() * 8;
     const delay = Math.random() * 2;
     const color = colors[Math.floor(Math.random() * colors.length)];
-    const fontSize = window.innerWidth < 600 ? 5 : 7 + Math.random() * 2;
+    const fontSize = window.innerWidth < 600 ? 3.5 : 5 + Math.random() * 2;
 
     heart.style.left = left + 'px';
     heart.style.animationDuration = duration + 's';
