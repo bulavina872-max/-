@@ -22,14 +22,14 @@
     position: relative;
   }
 
-  /* ===== ПЫШНЫЙ ASCII-БУКЕТ ===== */
+  /* ===== ПЫШНЫЙ БУКЕТ ===== */
   .bouquet {
     position: relative;
     z-index: 5;
-    font-size: clamp(3.2px, 0.95vw, 11px);
-    line-height: 1.12;
+    font-size: clamp(3.5px, 1vw, 12px);
+    line-height: 1.15;
     white-space: pre;
-    text-align: left;
+    text-align: center; /* Выравнивание по центру для симметрии */
     font-weight: bold;
     text-shadow: 0 0 4px rgba(255,255,255,0.12);
     animation: appear 1.6s ease-out;
@@ -50,7 +50,7 @@
   .d { color: #2f9e44; }
   .s { color: #666; }
 
-  /* ===== ЛЕТАЮЩИЕ СЕРДЕЧКИ ===== */
+  /* ===== СЕРДЕЧКИ ===== */
   .hearts-layer {
     position: fixed;
     inset: 0;
@@ -90,7 +90,7 @@
 
 <div class="hearts-layer" id="heartsLayer"></div>
 
-<!-- ПЫШНЫЙ БУКЕТ -->
+<!-- ПЫШНЫЙ И СИММЕТРИЧНЫЙ БУКЕТ -->
 <div class="bouquet">
 <div>                          <span class="s">@o@</span>            <span class="s">o@o</span>            <span class="s">@o@</span>                          </div>
 <div>                        <span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span>    <span class="p">любимая</span>    <span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span>                        </div>
@@ -117,29 +117,6 @@
 <script>
   const layer = document.getElementById('heartsLayer');
   const colors = ['#ff6b9d', '#ff8fab', '#ffd93d', '#b197fc', '#ff9a76', '#74c0fc', '#ffa8c5'];
-
-  /*
-    ЧЁТКОЕ СЕРДЦЕ-КОНТУР.
-    Каждая строка содержит фрагменты фразы "люблю безумно сильно",
-    разбитой на короткие слова, чтобы контур был тонким и читаемым.
-    Внутри — пусто.
-    
-    Схема контура (по строкам):
-     1:        люблю       люблю
-     2:   безумно сильно безумно сильно
-     3: люблю безумно   люблю безумно
-     4: сильно люблю    сильно люблю
-     5: безумно сильно  безумно сильно
-     6: люблю безумно   люблю безумно
-     7:  сильно люблю     сильно люблю
-     8:   безумно сильно   безумно сильно
-     9:    люблю безумно   люблю безумно
-    10:     сильно люблю сильно люблю
-    11:      безумно сильно безумно
-    12:        люблю безумно
-    13:          сильно
-    14:           люблю
-  */
 
   const heartText = [
     '        люблю                люблю        ',
@@ -180,7 +157,7 @@
   }
 
   setInterval(createHeart, 1600);
-  for (let i = 0; i < 3; i++) setTimeout(createHeart, i * 500);
+  for (let i = 0; i < 3; i++) setTimeout(createHeart, i * 400);
 </script>
 
 </body>
