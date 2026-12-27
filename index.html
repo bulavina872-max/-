@@ -26,13 +26,16 @@
   .bouquet {
     position: relative;
     z-index: 5;
-    font-size: clamp(3.5px, 1vw, 12px);
-    line-height: 1.15;
-    white-space: pre;
-    text-align: center; /* Выравнивание по центру для симметрии */
+    font-size: clamp(4px, 1.1vw, 13px);
+    line-height: 1.3;
+    white-space: normal; /* Разрешаем перенос, чтобы ряды не разъезжались */
+    text-align: center;
     font-weight: bold;
-    text-shadow: 0 0 4px rgba(255,255,255,0.12);
+    text-shadow: 0 0 5px rgba(255,255,255,0.15);
     animation: appear 1.6s ease-out;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   @keyframes appear {
@@ -40,15 +43,30 @@
     to   { opacity: 1; transform: scale(1); }
   }
 
-  .p { color: #ff8fab; }
-  .r { color: #ff6b9d; }
-  .y { color: #ffd93d; }
-  .v { color: #b197fc; }
-  .o { color: #ff9a76; }
-  .b { color: #74c0fc; }
-  .g { color: #51cf66; }
-  .d { color: #2f9e44; }
-  .s { color: #666; }
+  /* Строка букета */
+  .row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    margin-bottom: 2px;
+    white-space: nowrap;
+  }
+
+  /* Цвета */
+  .p { color: #ff8fab; } .r { color: #ff6b9d; } .y { color: #ffd93d; }
+  .v { color: #b197fc; } .o { color: #ff9a76; } .b { color: #74c0fc; }
+  .g { color: #51cf66; } .d { color: #2f9e44; } .s { color: #666; }
+
+  /* Стебель */
+  .stem {
+    margin-top: 4px;
+    text-align: center;
+    color: #2f9e44;
+    white-space: pre;
+    line-height: 1.1;
+    font-weight: bold;
+  }
 
   /* ===== СЕРДЕЧКИ ===== */
   .hearts-layer {
@@ -82,6 +100,7 @@
   }
 
   @media (max-width: 600px) {
+    .bouquet { font-size: clamp(3px, 1vw, 8px); }
     .heart { font-size: 3px !important; }
   }
 </style>
@@ -90,28 +109,32 @@
 
 <div class="hearts-layer" id="heartsLayer"></div>
 
-<!-- ПЫШНЫЙ И СИММЕТРИЧНЫЙ БУКЕТ -->
+<!-- ПЫШНЫЙ СИММЕТРИЧНЫЙ БУКЕТ -->
 <div class="bouquet">
-<div>                          <span class="s">@o@</span>            <span class="s">o@o</span>            <span class="s">@o@</span>                          </div>
-<div>                        <span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span>    <span class="p">любимая</span>    <span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span>                        </div>
-<div>                      <span class="s">@o@</span><span class="r">любимая</span><span class="s">@o@</span><span class="y">зайка</span><span class="s">@o@</span>  <span class="v">анюточка</span>  <span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="p">нюша</span><span class="s">@o@</span>                      </div>
-<div>                    <span class="s">@o@</span><span class="p">принцессочка</span><span class="s">@o@</span><span class="o">зайка</span><span class="s">@o@</span> <span class="b">киса</span> <span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span><span class="r">любимая</span><span class="s">@o@</span>                    </div>
-<div>                   <span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span><span class="p">любимая</span><span class="s">@o@</span><span class="v">нюша</span><span class="s">@o@</span><span class="o">зайка</span><span class="s">@o@</span><span class="r">принцессочка</span><span class="s">@o@</span><span class="b">анюточка</span><span class="s">@o@</span>                   </div>
-<div>                  <span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span><span class="r">принцессочка</span><span class="s">@o@</span><span class="y">любимая</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="o">нюша</span><span class="s">@o@</span><span class="p">звёздочка</span><span class="s">@o@</span>                  </div>
-<div>                 <span class="s">@o@</span><span class="o">зайка</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span><span class="p">любимая</span><span class="s">@o@</span><span class="r">принцессочка</span><span class="s">@o@</span><span class="g">зайка</span><span class="s">@o@</span>                 </div>
-<div>                  <span class="s">@o@</span><span class="r">любимая</span><span class="s">@o@</span><span class="y">зайка</span><span class="s">@o@</span><span class="v">нюша</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="p">анюточка</span><span class="s">@o@</span><span class="o">звёздочка</span><span class="s">@o@</span><span class="r">принцессочка</span><span class="s">@o@</span>                  </div>
-<div>                   <span class="s">@o@</span><span class="p">принцессочка</span><span class="s">@o@</span><span class="o">зайка</span><span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span><span class="b">любимая</span><span class="s">@o@</span><span class="v">киса</span><span class="s">@o@</span><span class="r">нюша</span><span class="s">@o@</span>                   </div>
-<div>                    <span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span><span class="r">любимая</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="y">зайка</span><span class="s">@o@</span><span class="p">принцессочка</span><span class="s">@o@</span>                    </div>
-<div>                      <span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span><span class="p">нюша</span><span class="s">@o@</span><span class="r">любимая</span><span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span>                      </div>
-<div>                        <span class="s">@o@</span><span class="g">зайка</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="o">звёздочка</span><span class="s">@o@</span>                        </div>
-<div>                          <span class="s">@o@</span><span class="p">любимая</span><span class="s">@o@</span>                          </div>
-<div>                                   <span class="d">|</span>     <span class="d">|</span>     <span class="d">|</span>                                   </div>
-<div>                                    <span class="d">\</span>    <span class="d">|</span>    <span class="d">/</span>                                    </div>
-<div>                                     <span class="d">\</span>   <span class="d">|</span>   <span class="d">/</span>                                     </div>
-<div>                                      <span class="d">\</span>  <span class="d">|</span>  <span class="d">/</span>                                      </div>
-<div>                                       <span class="d">\</span> <span class="d">|</span> <span class="d">/</span>                                       </div>
-<div>                                        <span class="d">\|/</span>                                        </div>
-<div>                                         <span class="d">~</span>                                         </div>
+  <div class="row"><span class="s">@o@</span><span class="s">o@o</span><span class="s">@o@</span></div>
+  <div class="row"><span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span><span class="p">любимая</span><span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span></div>
+  <div class="row"><span class="s">@o@</span><span class="r">любимая</span><span class="s">@o@</span><span class="y">зайка</span><span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="p">нюша</span><span class="s">@o@</span></div>
+  <div class="row"><span class="s">@o@</span><span class="p">принцессочка</span><span class="s">@o@</span><span class="o">зайка</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span><span class="r">любимая</span><span class="s">@o@</span></div>
+  <div class="row"><span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span><span class="p">любимая</span><span class="s">@o@</span><span class="v">нюша</span><span class="s">@o@</span><span class="o">зайка</span><span class="s">@o@</span><span class="r">принцессочка</span><span class="s">@o@</span><span class="b">анюточка</span><span class="s">@o@</span></div>
+  <div class="row"><span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span><span class="r">принцессочка</span><span class="s">@o@</span><span class="y">любимая</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="o">нюша</span><span class="s">@o@</span><span class="p">звёздочка</span><span class="s">@o@</span></div>
+  <div class="row"><span class="s">@o@</span><span class="o">зайка</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span><span class="p">любимая</span><span class="s">@o@</span><span class="r">принцессочка</span><span class="s">@o@</span><span class="g">зайка</span><span class="s">@o@</span></div>
+  <div class="row"><span class="s">@o@</span><span class="r">любимая</span><span class="s">@o@</span><span class="y">зайка</span><span class="s">@o@</span><span class="v">нюша</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="p">анюточка</span><span class="s">@o@</span><span class="o">звёздочка</span><span class="s">@o@</span><span class="r">принцессочка</span><span class="s">@o@</span></div>
+  <div class="row"><span class="s">@o@</span><span class="p">принцессочка</span><span class="s">@o@</span><span class="o">зайка</span><span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span><span class="b">любимая</span><span class="s">@o@</span><span class="v">киса</span><span class="s">@o@</span><span class="r">нюша</span><span class="s">@o@</span></div>
+  <div class="row"><span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span><span class="r">любимая</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="y">зайка</span><span class="s">@o@</span><span class="p">принцессочка</span><span class="s">@o@</span></div>
+  <div class="row"><span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span><span class="p">нюша</span><span class="s">@o@</span><span class="r">любимая</span><span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span></div>
+  <div class="row"><span class="s">@o@</span><span class="g">зайка</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="o">звёздочка</span><span class="s">@o@</span></div>
+  <div class="row"><span class="s">@o@</span><span class="p">любимая</span><span class="s">@o@</span></div>
+
+  <!-- Стебли -->
+  <div class="stem">
+    |     |     |
+     \    |    /
+      \   |   /
+       \  |  /
+        \ | /
+         \|/
+          ~
+  </div>
 </div>
 
 <script>
