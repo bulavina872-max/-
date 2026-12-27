@@ -22,13 +22,18 @@
     position: relative;
   }
 
-  /* ===== ПЫШНЫЙ БУКЕТ ===== */
+  /* ===== ОБЁРТКА БУКЕТА ===== */
+  .bouquet-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 5;
+  }
+
   .bouquet {
     position: relative;
-    z-index: 5;
-    font-size: clamp(4px, 1.1vw, 13px);
-    line-height: 1.3;
-    white-space: normal; /* Разрешаем перенос, чтобы ряды не разъезжались */
+    font-size: clamp(3.8px, 1.05vw, 12.5px);
+    line-height: 1.25;
     text-align: center;
     font-weight: bold;
     text-shadow: 0 0 5px rgba(255,255,255,0.15);
@@ -43,7 +48,6 @@
     to   { opacity: 1; transform: scale(1); }
   }
 
-  /* Строка букета */
   .row {
     display: flex;
     justify-content: center;
@@ -53,19 +57,62 @@
     white-space: nowrap;
   }
 
-  /* Цвета */
+  /* Красивые цветы-бутоны */
+  .flower {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.05;
+    margin: 0 2px;
+    padding: 1px 2px;
+    border-radius: 6px;
+  }
+
+  .flower .top-petals {
+    color: #ff6b9d;
+    font-size: 0.9em;
+    letter-spacing: -1px;
+    opacity: 0.85;
+  }
+
+  .flower .core {
+    font-size: 1em;
+    padding: 0 2px;
+  }
+
+  .flower .bottom-petals {
+    color: #ff9a76;
+    font-size: 0.9em;
+    letter-spacing: -1px;
+    opacity: 0.85;
+  }
+
+  /* Цвета слов */
   .p { color: #ff8fab; } .r { color: #ff6b9d; } .y { color: #ffd93d; }
   .v { color: #b197fc; } .o { color: #ff9a76; } .b { color: #74c0fc; }
   .g { color: #51cf66; } .d { color: #2f9e44; } .s { color: #666; }
 
   /* Стебель */
   .stem {
-    margin-top: 4px;
+    margin-top: 6px;
     text-align: center;
     color: #2f9e44;
     white-space: pre;
     line-height: 1.1;
     font-weight: bold;
+    text-shadow: 0 0 6px rgba(47, 158, 68, 0.6);
+  }
+
+  /* ===== ДАТА ПОД БУКЕТОМ ===== */
+  .date {
+    margin-top: 18px;
+    font-size: clamp(8px, 1.2vw, 16px);
+    color: #ff8fab;
+    text-align: center;
+    letter-spacing: 1px;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(255, 107, 157, 0.7);
+    white-space: nowrap;
   }
 
   /* ===== СЕРДЕЧКИ ===== */
@@ -100,8 +147,9 @@
   }
 
   @media (max-width: 600px) {
-    .bouquet { font-size: clamp(3px, 1vw, 8px); }
+    .bouquet { font-size: clamp(2.8px, 0.95vw, 8px); }
     .heart { font-size: 3px !important; }
+    .date { margin-top: 12px; font-size: 10px; }
   }
 </style>
 </head>
@@ -109,32 +157,361 @@
 
 <div class="hearts-layer" id="heartsLayer"></div>
 
-<!-- ПЫШНЫЙ СИММЕТРИЧНЫЙ БУКЕТ -->
-<div class="bouquet">
-  <div class="row"><span class="s">@o@</span><span class="s">o@o</span><span class="s">@o@</span></div>
-  <div class="row"><span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span><span class="p">любимая</span><span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span></div>
-  <div class="row"><span class="s">@o@</span><span class="r">любимая</span><span class="s">@o@</span><span class="y">зайка</span><span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="p">нюша</span><span class="s">@o@</span></div>
-  <div class="row"><span class="s">@o@</span><span class="p">принцессочка</span><span class="s">@o@</span><span class="o">зайка</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span><span class="r">любимая</span><span class="s">@o@</span></div>
-  <div class="row"><span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span><span class="p">любимая</span><span class="s">@o@</span><span class="v">нюша</span><span class="s">@o@</span><span class="o">зайка</span><span class="s">@o@</span><span class="r">принцессочка</span><span class="s">@o@</span><span class="b">анюточка</span><span class="s">@o@</span></div>
-  <div class="row"><span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span><span class="r">принцессочка</span><span class="s">@o@</span><span class="y">любимая</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="o">нюша</span><span class="s">@o@</span><span class="p">звёздочка</span><span class="s">@o@</span></div>
-  <div class="row"><span class="s">@o@</span><span class="o">зайка</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span><span class="p">любимая</span><span class="s">@o@</span><span class="r">принцессочка</span><span class="s">@o@</span><span class="g">зайка</span><span class="s">@o@</span></div>
-  <div class="row"><span class="s">@o@</span><span class="r">любимая</span><span class="s">@o@</span><span class="y">зайка</span><span class="s">@o@</span><span class="v">нюша</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="p">анюточка</span><span class="s">@o@</span><span class="o">звёздочка</span><span class="s">@o@</span><span class="r">принцессочка</span><span class="s">@o@</span></div>
-  <div class="row"><span class="s">@o@</span><span class="p">принцессочка</span><span class="s">@o@</span><span class="o">зайка</span><span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span><span class="b">любимая</span><span class="s">@o@</span><span class="v">киса</span><span class="s">@o@</span><span class="r">нюша</span><span class="s">@o@</span></div>
-  <div class="row"><span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span><span class="r">любимая</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="y">зайка</span><span class="s">@o@</span><span class="p">принцессочка</span><span class="s">@o@</span></div>
-  <div class="row"><span class="s">@o@</span><span class="y">звёздочка</span><span class="s">@o@</span><span class="p">нюша</span><span class="s">@o@</span><span class="r">любимая</span><span class="s">@o@</span><span class="v">анюточка</span><span class="s">@o@</span></div>
-  <div class="row"><span class="s">@o@</span><span class="g">зайка</span><span class="s">@o@</span><span class="b">киса</span><span class="s">@o@</span><span class="o">звёздочка</span><span class="s">@o@</span></div>
-  <div class="row"><span class="s">@o@</span><span class="p">любимая</span><span class="s">@o@</span></div>
+<div class="bouquet-wrapper">
+  <!-- ПЫШНЫЙ БУКЕТ С КРАСИВЫМИ ЦВЕТАМИ -->
+  <div class="bouquet">
+    <!-- Верхний ряд: 3 бутона -->
+    <div class="row">
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core y">звёздочка</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core p">любимая</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core v">анюточка</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+    </div>
 
-  <!-- Стебли -->
-  <div class="stem">
-    |     |     |
-     \    |    /
-      \   |   /
-       \  |  /
-        \ | /
-         \|/
-          ~
+    <!-- 2 ряд -->
+    <div class="row">
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core r">любимая</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core y">зайка</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core v">анюточка</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core b">киса</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core p">нюша</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+    </div>
+
+    <!-- 3 ряд -->
+    <div class="row">
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core p">принцессочка</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core o">зайка</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core b">киса</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core y">звёздочка</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core r">любимая</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+    </div>
+
+    <!-- 4 ряд -->
+    <div class="row">
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core y">звёздочка</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core p">любимая</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core v">нюша</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core o">зайка</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core r">принцессочка</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core b">анюточка</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+    </div>
+
+    <!-- 5 ряд -->
+    <div class="row">
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core v">анюточка</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core r">принцессочка</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core y">любимая</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core b">киса</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core o">нюша</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core p">звёздочка</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+    </div>
+
+    <!-- 6 ряд -->
+    <div class="row">
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core o">зайка</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core b">киса</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core v">анюточка</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core y">звёздочка</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core p">любимая</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core r">принцессочка</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core g">зайка</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+    </div>
+
+    <!-- 7 ряд -->
+    <div class="row">
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core r">любимая</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core y">зайка</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core v">нюша</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core b">киса</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core p">анюточка</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core o">звёздочка</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core r">принцессочка</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+    </div>
+
+    <!-- 8 ряд -->
+    <div class="row">
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core p">принцессочка</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core o">зайка</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core y">звёздочка</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core b">любимая</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core v">киса</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core r">нюша</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+    </div>
+
+    <!-- 9 ряд -->
+    <div class="row">
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core v">анюточка</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core r">любимая</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core b">киса</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core y">зайка</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core p">принцессочка</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+    </div>
+
+    <!-- 10 ряд -->
+    <div class="row">
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core y">звёздочка</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core p">нюша</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core r">любимая</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core v">анюточка</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+    </div>
+
+    <!-- 11 ряд -->
+    <div class="row">
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core g">зайка</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core b">киса</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+      <div class="flower">
+        <div class="top-petals">(❀)</div>
+        <div class="core o">звёздочка</div>
+        <div class="bottom-petals">(❀)</div>
+      </div>
+    </div>
+
+    <!-- 12 ряд -->
+    <div class="row">
+      <div class="flower">
+        <div class="top-petals">(✿)</div>
+        <div class="core p">любимая</div>
+        <div class="bottom-petals">(✿)</div>
+      </div>
+    </div>
+
+    <!-- Стебель -->
+    <div class="stem">
+|     |     |
+ \    |    /
+  \   |   /
+   \  |  /
+    \ | /
+     \|/
+      ~
+    </div>
   </div>
+
+  <!-- Дата -->
+  <div class="date">06.06.2026 самая красивая дата</div>
 </div>
 
 <script>
